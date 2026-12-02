@@ -27,7 +27,7 @@ bilingual_book_maker 是一个 AI 翻译工具，使用 ChatGPT 帮助用户制�
 或 `claude-sonnet-4-6`。
 在 `--api_format` 填 `openai` 或 `anthropic` 即可指定 API 请求格式。
 该参数也可以选择常规翻译引擎（`google`、`caiyun`、`deepl`、`deeplfree`、
-`tencent`、`customapi`（非 OpenAI 格式），或填 `codex` 以使用你的 Codex 额度。
+`tencent`、`doubao`、`customapi`（非 OpenAI 格式），或填 `codex` 以使用你的 Codex 额度。
 
 `--provider` 是另一种传凭据的方式，通过 JSON 配置文件 `bbm_providers.json`。
 
@@ -86,8 +86,8 @@ codex "你好，请使用bbm-plan帮我将这本书：test_books/animal_farm.epu
 ## 接口参数
 
 - `--api_format` 指定接口说的 API：`openai`、`anthropic`、`gemini`、`qwen`、
-  `groq`、`xai`、`litellm`、`codex`，或常规翻译引擎（`google`、`caiyun`、
-  `deepl`、`deeplfree`、`tencent`、`customapi`）。属于某一家的格式本身就带着
+  `groq`、`xai`、`bilibili`、`litellm`、`codex`，或常规翻译引擎（`google`、`caiyun`、
+  `deepl`、`deeplfree`、`tencent`、`doubao`、`customapi`）。属于某一家的格式本身就带着
   那家的地址，所以格式加一个 `--key` 就是一条完整命令。
 - **其他 OpenAI 兼容 API**: `--api_base`（以 `/v1` 结尾）、
   `--key`即 API key，以及模型标识符 `--model`。省略 `--api_base`即使用openai官方API，
@@ -288,6 +288,7 @@ codex "你好，请使用bbm-plan帮我将这本书：test_books/animal_farm.epu
   | `qwen` | 需要：`--key`，或 `$BBM_API_KEY`、`$BBM_QWEN_API_KEY`、`$DASHSCOPE_API_KEY` | 百炼上的 Qwen-MT，默认 `qwen-mt-turbo`；读 `--source_lang` |
   | `groq` | 需要：`--key`，或 `$BBM_API_KEY`、`$BBM_GROQ_API_KEY`、`$GROQ_API_KEY` | GroqCloud；必须写 `--model` |
   | `xai` | 需要：`--key`，或 `$BBM_API_KEY`、`$BBM_XAI_API_KEY`、`$XAI_API_KEY` | xAI；必须写 `--model` |
+  | `bilibili` | 不需要 | 哔哩哔哩公开的 Index-Translate 服务，默认 `Index-Translate-35B-A3B` |
   | `litellm` | 本机代理不需要；否则 `--key` 或 `$LITELLM_MASTER_KEY` | LiteLLM 代理，不写 `--api_base` 就是 `http://localhost:4000`；必须写 `--model` |
   | `codex` | 不需要：`codex login`（Codex CLI） | 本地 `codex app-server` 侧车，消耗 ChatGPT/Codex 套餐额度，默认 `gpt-6-luna` |
   | `orcarouter` | 需要：`--key` 或 `$BBM_ORCAROUTER_API_KEY` | 使用OrcaRouter |
@@ -296,6 +297,7 @@ codex "你好，请使用bbm-plan帮我将这本书：test_books/animal_farm.epu
   | `deepl` | 需要：`--key` 或 `$BBM_DEEPL_API_KEY` | DeepL（付费） |
   | `deeplfree` | 不需要 | DeepL 免费版 |
   | `tencent` | 不需要 | 腾讯交互翻译，免费 |
+  | `doubao` | 需要：已登录 doubao.com 的会话 Cookie，`--key` 或 `$BBM_DOUBAO_COOKIE` | 豆包翻译，使用你的账号；非官方端点 |
   | `customapi` | 不需要 |  `{text, source_lang, target_lang}` 格式的API |
 
 - `--interval`: 请求之间等待的秒数，例如 `--interval 0.1` 就是 100ms。只有 `--api_format gemini` 会按它控制节奏，其余路线忽略。默认 `0.01`。

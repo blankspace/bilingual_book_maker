@@ -25,7 +25,11 @@ export for that vendor:
 | `caiyun` | `BBM_CAIYUN_API_KEY` |
 | `deepl` | `BBM_DEEPL_API_KEY` |
 
-`google`, `deeplfree`, `tencent` and `customapi` need no key, and neither
+`doubao` is the exception: its key is the `Cookie` header of a signed-in
+www.doubao.com session, read only from `--key` or `BBM_DOUBAO_COOKIE`, never
+from `BBM_API_KEY` (see [Translation services](machine-args.md#doubaos-cookie)).
+
+`google`, `deeplfree`, `tencent`, `bilibili` and `customapi` need no key, and neither
 does an endpoint on localhost — a LiteLLM proxy there included, which is
 where `--api_format litellm` points unless `--api_base` says otherwise.
 

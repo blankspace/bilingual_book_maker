@@ -17,7 +17,7 @@ A route is an endpoint, not a model name. Three flags name it.
 |---|---|
 | `--model` (`-m`) | The model id, exactly as the endpoint names it: `gpt-5-mini`, `claude-sonnet-4-6`, `openai/gpt-5-mini`. Default `gpt-6-luna` on the `openai` format. The `anthropic` format needs one. |
 | `--api_base` | The endpoint URL. Defaults to the format's official host. An OpenAI-shaped endpoint ends in `/v1`. A pasted `…/v1/chat/completions` or a trailing slash is trimmed. |
-| `--api_format` | The API the endpoint speaks: `openai`, `anthropic`, `codex`, `gemini`, `qwen`, `groq`, `xai`, `litellm`, or a [translation service](machine-args.md). Inferred from `--api_base` when you leave it out: an Anthropic host means `anthropic`, everything else `openai`. A `claude-*` model id with no `--api_base` also selects `anthropic`. |
+| `--api_format` | The API the endpoint speaks: `openai`, `anthropic`, `codex`, `gemini`, `qwen`, `groq`, `xai`, `bilibili`, `litellm`, or a [translation service](machine-args.md). Inferred from `--api_base` when you leave it out: an Anthropic host means `anthropic`, everything else `openai`. A `claude-*` model id with no `--api_base` also selects `anthropic`. |
 
 Examples, one per common case:
 
@@ -75,6 +75,8 @@ A gateway that serves Claude models usually speaks the OpenAI shape. If a gatewa
 
 `--api_format groq`, `xai` and `litellm` are the OpenAI shape at Groq, xAI and a LiteLLM proxy (`http://localhost:4000`). Each knows its address, so the format, a key and `--model` are the whole route. `--model` is required there.
 
+`--api_format bilibili` is the OpenAI shape at Bilibili's public Index-Translate service (`https://index-translate.bilibili.com/v1`). It needs no key and no `--model`: the default is `Index-Translate-35B-A3B`, and `Index-Translate-9B` and `Index-Translate-2B` are smaller. It ignores `BBM_API_KEY` and `OPENAI_API_KEY`, so no other vendor's key is sent there; `--key` still works if you have one. The service bans the User-Agents Python HTTP clients send, so this route sends `User-Agent: bbook-maker`; a `User-Agent` in `--extra_headers` replaces it. Your text goes to index-translate.bilibili.com, and the service is public, so it may rate-limit you or change.
+
 `--model orcarouter` sends the run to the OrcaRouter gateway and its `orcarouter/auto` model. The key comes from `--key` or `BBM_ORCAROUTER_API_KEY`.
 
 ## One command per vendor
@@ -106,7 +108,7 @@ bbook_maker --book_name my_book.epub --api_base 'https://example-endpoint.openai
 bbook_maker --book_name my_book.epub --api_format codex --language zh-hans
 ```
 
-Translation services (Google, DeepL, Caiyun, Tencent, a custom API) are on [Translation services](machine-args.md). A vendor you use often belongs in the [provider file](providers.md).
+Translation services (Google, DeepL, Caiyun, Tencent, Doubao, a custom API) are on [Translation services](machine-args.md). A vendor you use often belongs in the [provider file](providers.md).
 
 ## Keys
 

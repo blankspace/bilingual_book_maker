@@ -13,11 +13,23 @@
 | `deeplfree` | DeepL 的免费网页端点 | 无 | DeepL 支持的语言 |
 | `caiyun` | [彩云小译](https://fanyi.caiyunapp.com) | `--key`，或 `BBM_CAIYUN_API_KEY` | 简体中文、英语、日语 |
 | `tencent` | [腾讯交互翻译](https://transmart.qq.com) | 无 | 中文或英语 |
+| `doubao` | [豆包](https://www.doubao.com)翻译，使用你已登录的账号 | `--key` 里写账号的 Cookie，或 `BBM_DOUBAO_COOKIE` | 简体中文、繁体中文、英语、日语、韩语、法语、德语、西班牙语、葡萄牙语、俄语、意大利语、阿拉伯语、泰语、越南语、印尼语、马来语、土耳其语、荷兰语、波兰语；其他语言会被拒绝 |
 | `customapi` | 你自己的 HTTP 服务 | 无；地址写在 `--api_base` | 取决于你的服务 |
 
 两条 DeepL 路线都把源语言当作英语发送。请用它们翻译英文书。
 
 彩云提供了一个测试 token `3975l6lr5pcbvidl6jl2`，用来试用这条路线；申请自己的 token，请参考[这个教程](https://bobtranslate.com/service/translate/caiyun.html)。
+
+### 豆包的 Cookie
+
+`doubao` 调用的是豆包浏览器翻译插件背后的私有端点，所以它以你的账号身份工作，需要该账号的登录 Cookie：
+
+1. 在浏览器里登录 [www.doubao.com](https://www.doubao.com)。
+2. 打开开发者工具，进入 Network，点开任意一个发往 `www.doubao.com` 的请求。
+3. 复制完整的 `Cookie` 请求头。
+4. 导出它：`export BBM_DOUBAO_COOKIE='<复制的内容>'`，或者用 `--key` 传入。
+
+这条路线只读 `BBM_DOUBAO_COOKIE`，从不读 `BBM_API_KEY`。Cookie 缺失或已过期时，运行会停下并说明原因；重新登录后复制新的即可。这个端点不是官方接口，可能随时变化或失效，请求也会计在你的账号上。
 
 ## 命令
 
@@ -68,6 +80,16 @@
       --language zh-hans
     ```
 
+=== "豆包"
+
+    ```bash
+    export BBM_DOUBAO_COOKIE='<来自 www.doubao.com 的 Cookie 请求头>'
+    bbook_maker \
+      --book_name my_book.epub \
+      --api_format doubao \
+      --language zh-hans
+    ```
+
 === "自定义 API"
 
     ```bash
@@ -88,10 +110,10 @@
 - **没有会话。** `--use_context session` 会被拒绝：没有可以保持的对话。
 - **引擎本身不做计划分类。** 在 EPUB 上，运行会退回到 `--translate-tags` 的选择（默认 `p`），所以 `<p>` 之外的诗歌或表格不会被翻译。指定一个大模型分类器，引擎翻译的同时这本书也能得到完整的计划：`--classify-model gpt-6-luna`（它读取 `OPENAI_API_KEY`），或提供方条目的 `classify_model`。这在谷歌翻译上端到端跑通过。没有分类器时，`--plan-classify model` 会被拒绝，而 `--plan-classify all` 仍会翻译计划找到的每一个块，不问任何人。见[计划模式](features/plan-mode.md#选择分类器)。
 - **没有术语表。** 只有 OpenAI 形式和 Codex 形式的路线会读 `--glossary`；在这里它会被忽略并给出警告。
-- 在 `google`、`deepl`、`deeplfree`、`caiyun` 和 `tencent` 上**不能指定源语言**。`--source_lang` 会被忽略并给出警告；只有 `customapi`（以及 `qwen` 大模型路线）会发送它。
+- 在 `google`、`deepl`、`deeplfree`、`caiyun`、`tencent` 和 `doubao` 上**不能指定源语言**。`--source_lang` 会被忽略并给出警告；只有 `customapi`（以及 `qwen` 大模型路线）会发送它。
 
 其他都能用：`--test`、`--resume`、`--single_translate`，以及[格式](formats/epub.md)各页上的各格式参数。
 
 ## 限流
 
-彩云被限流时会打印 `will sleep 60s for the time limit` 并等待。DeepL 免费版和腾讯会自行在请求之间暂停。[耐心重试](llm-args.md#重试耐心是什么意思)策略适用于每一条路线。
+彩云被限流时会打印 `will sleep 60s for the time limit` 并等待。DeepL 免费版和腾讯会自行在请求之间暂停。豆包回复繁忙时，请求会以递增的等待时间重试。[耐心重试](llm-args.md#重试耐心是什么意思)策略适用于每一条路线。

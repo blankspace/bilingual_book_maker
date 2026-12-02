@@ -22,7 +22,7 @@ bbook_maker --book_name book.epub \
 
 `--model_list a,b` 在多个模型之间轮换，旧命令用的也是它；一个模型只在其中一个参数里写，不要两个都写。
 
-`--api_format` 取值为 `openai`（默认）、`anthropic`、`gemini`、`qwen`、`groq`、`xai`、`litellm`、`codex`，或固定的翻译服务 `google`、`caiyun`、`deepl`、`deeplfree`、`tencent`、`customapi`。
+`--api_format` 取值为 `openai`（默认）、`anthropic`、`gemini`、`qwen`、`groq`、`xai`、`bilibili`、`litellm`、`codex`，或固定的翻译服务 `google`、`caiyun`、`deepl`、`deeplfree`、`tencent`、`doubao`、`customapi`。
 
 五种厂商格式各自带着自己的端点，所以格式加一个 key 就是一条完整的路线，不必再去查 `--api_base`：
 
@@ -124,6 +124,7 @@ bbook_maker --book_name book.epub \
 | `customapi` | 无；端点 URL 写在 `--api_base` |
 | `caiyun` | 必填 |
 | `deepl` | 必填（RapidAPI DeepL Translator） |
+| `doubao` | 必填：已登录 doubao.com 的会话 Cookie（`BBM_DOUBAO_COOKIE`） |
 
 它们只翻译文本，别的什么都不做：没有上下文窗口，也没有结构化输出。它们自己无法为计划模式给 EPUB 分类；用 `--classify-model` 指定一个能分类的模型，EPUB 在这些引擎上也能用计划模式。`--source_lang` 会传给 `customapi`（写进请求体）；其他引擎自己检测源语言。（在大模型路线上，这个参数进入提示词——见下文的“语言”。）
 

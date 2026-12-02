@@ -428,6 +428,10 @@ class ChatGPTAPI(Base):
     # for one vendor's endpoint sets it; the CLI reads the same value off
     # FORMAT_DEFAULT_BASES so that --api_format alone is a complete route.
     DEFAULT_API_BASE = None
+    # Headers every client on this route carries, under `--extra_headers`
+    # (which wins on a clash). Empty for the SDK's own defaults; a vendor whose
+    # gateway refuses the SDK's User-Agent sets one.
+    DEFAULT_HEADERS = {}
 
     SUPPORTS_SESSION_CONTEXT = True
     SUPPORTS_PARALLEL_CONTEXT = True
@@ -502,7 +506,10 @@ class ChatGPTAPI(Base):
         super().__init__(key, language)
         api_base = api_base or self.DEFAULT_API_BASE
         self.openai_client = OpenAI(
-            api_key=next(self.keys), base_url=api_base, **REQUEST_LIMITS
+            api_key=next(self.keys),
+            base_url=api_base,
+            default_headers=self.DEFAULT_HEADERS or None,
+            **REQUEST_LIMITS,
         )
         self.api_base = api_base
 
@@ -1178,7 +1185,7 @@ class ChatGPTAPI(Base):
         return AsyncOpenAI(
             api_key=key,
             base_url=self.api_base,
-            default_headers=self.extra_headers or None,
+            default_headers={**self.DEFAULT_HEADERS, **self.extra_headers} or None,
             **REQUEST_LIMITS,
         )
 

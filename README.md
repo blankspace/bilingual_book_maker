@@ -29,7 +29,7 @@ Usually it comes with three fields, two if you are using the official endpoints,
 or `claude-sonnet-4-6`. 
 Specify `openai`, or `anthropic` at `--api_format` for API request formats.
 This argument also supports selecting some translation services (`google`, `caiyun`, `deepl`, `deeplfree`,
-`tencent`, `customapi` — not an OpenAI format) or `codex`
+`tencent`, `doubao`, `customapi` — not an OpenAI format) or `codex`
 if you want to use your Codex quota instead. 
 
 `--provider` is an alternative way to pass credentials, through a JSON config file
@@ -89,9 +89,9 @@ codex "Hi, please use bbm-plan to translate this book: test_books/animal_farm.ep
 ## Endpoint flags
 
 - `--api_format` names the API the endpoint speaks: `openai`, `anthropic`,
-  `gemini`, `qwen`, `groq`, `xai`, `litellm`, `codex`, or one of the
+  `gemini`, `qwen`, `groq`, `xai`, `bilibili`, `litellm`, `codex`, or one of the
   translation services (`google`, `caiyun`, `deepl`, `deeplfree`,
-  `tencent`, `customapi`). A format that belongs to one vendor already
+  `tencent`, `doubao`, `customapi`). A format that belongs to one vendor already
   knows that vendor's address, so the format and a `--key` are a whole
   command.
 - **Any other OpenAI-compatible API**: `--api_base` (ending in `/v1`),
@@ -321,6 +321,7 @@ codex "Hi, please use bbm-plan to translate this book: test_books/animal_farm.ep
   | `qwen` | required: `--key`, else `$BBM_API_KEY`, `$BBM_QWEN_API_KEY`, `$DASHSCOPE_API_KEY` | Qwen-MT on DashScope, default `qwen-mt-turbo`; reads `--source_lang` |
   | `groq` | required: `--key`, else `$BBM_API_KEY`, `$BBM_GROQ_API_KEY`, `$GROQ_API_KEY` | GroqCloud; `--model` required |
   | `xai` | required: `--key`, else `$BBM_API_KEY`, `$BBM_XAI_API_KEY`, `$XAI_API_KEY` | xAI; `--model` required |
+  | `bilibili` | none | Bilibili's public Index-Translate service, default `Index-Translate-35B-A3B` |
   | `litellm` | none for a proxy on this machine, else `--key` or `$LITELLM_MASTER_KEY` | a LiteLLM proxy, `http://localhost:4000` unless `--api_base` says otherwise; `--model` required |
   | `codex` | none: `codex login` (Codex CLI) | the local `codex app-server` sidecar on a ChatGPT/Codex plan, default `gpt-6-luna` |
   | `orcarouter` | required: `--key` or `$BBM_ORCAROUTER_API_KEY` | OrcaRouter |
@@ -329,6 +330,7 @@ codex "Hi, please use bbm-plan to translate this book: test_books/animal_farm.ep
   | `deepl` | required: `--key` or `$BBM_DEEPL_API_KEY` | DeepL (paid) |
   | `deeplfree` | none | DeepL free tier |
   | `tencent` | none | Tencent TranSmart, free |
+  | `doubao` | required: the Cookie of a signed-in doubao.com session, `--key` or `$BBM_DOUBAO_COOKIE` | Doubao, through your account; unofficial endpoint |
   | `customapi` | none | a `{text, source_lang, target_lang}` format API |
 
 - `--interval`:

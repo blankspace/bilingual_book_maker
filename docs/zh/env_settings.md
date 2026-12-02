@@ -24,7 +24,9 @@ export BBM_API_KEY=${your_api_key}
 | `caiyun` | `BBM_CAIYUN_API_KEY` |
 | `deepl` | `BBM_DEEPL_API_KEY` |
 
-`google`、`deeplfree`、`tencent` 和 `customapi` 不需要 key，localhost 上的端点也不需要——包括那里的 LiteLLM 代理，除非 `--api_base` 另有指定，`--api_format litellm` 指向的就是它。
+`doubao` 是个例外：它的 key 是已登录 www.doubao.com 的会话的 `Cookie` 请求头，只从 `--key` 或 `BBM_DOUBAO_COOKIE` 读取，从不读 `BBM_API_KEY`（见[翻译服务](machine-args.md#豆包的-cookie)）。
+
+`google`、`deeplfree`、`tencent`、`bilibili` 和 `customapi` 不需要 key，localhost 上的端点也不需要——包括那里的 LiteLLM 代理，除非 `--api_base` 另有指定，`--api_format litellm` 指向的就是它。
 
 命令行工具不读 `.env` 文件。请先导出变量，或者在运行前 source 一个被 git 忽略的文件：`set -a; source .env; set +a; bbook_maker ...`
 

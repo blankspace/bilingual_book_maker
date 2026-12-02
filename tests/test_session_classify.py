@@ -1125,7 +1125,9 @@ class TestSchemaCapableRoutesAreUntouched:
 
 
 class TestMTRoutesAreUntouched:
-    @pytest.mark.parametrize("route", ["google", "deepl", "caiyun", "tencent"])
+    @pytest.mark.parametrize(
+        "route", ["google", "deepl", "caiyun", "tencent", "doubao"]
+    )
     def test_an_engine_that_only_translates_holds_no_conversation(self, route):
         from book_maker.translator import FORMAT_DICT
 

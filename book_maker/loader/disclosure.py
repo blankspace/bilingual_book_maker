@@ -100,6 +100,7 @@ ENGINE_NAMES = {
     "deeplfree": "DeepL",
     "caiyun": "Caiyun",
     "tencent": "Tencent TranSmart",
+    "doubao": "Doubao",
 }
 
 # What an older build's closing page called itself, in its own head. Nothing

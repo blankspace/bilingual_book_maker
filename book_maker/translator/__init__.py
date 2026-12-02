@@ -1,3 +1,4 @@
+from book_maker.translator.bilibili_translator import BilibiliClient
 from book_maker.translator.caiyun_translator import Caiyun
 from book_maker.translator.chatgptapi_translator import ChatGPTAPI
 from book_maker.translator.claude_translator import Claude
@@ -5,6 +6,7 @@ from book_maker.translator.codex_translator import Codex
 from book_maker.translator.custom_api_translator import CustomAPI
 from book_maker.translator.deepl_translator import DeepL
 from book_maker.translator.deepl_free_translator import DeepLFree
+from book_maker.translator.doubao_translator import Doubao
 from book_maker.translator.gemini_translator import Gemini
 from book_maker.translator.google_translator import Google
 from book_maker.translator.groq_translator import GroqClient
@@ -40,11 +42,16 @@ FORMAT_DICT = {
     # batching and the model check rather than a thinner copy of them.
     "groq": GroqClient,
     "xai": XAIClient,
+    # Bilibili's public Index-Translate service: the same route at an address
+    # that needs no key.
+    "bilibili": BilibiliClient,
     "litellm": liteLLM,
     "google": Google,
     "caiyun": Caiyun,
     "deepl": DeepL,
     "deeplfree": DeepLFree,
+    # Machine translation through a signed-in doubao.com session.
+    "doubao": Doubao,
     "tencent": TencentTranSmart,
     "customapi": CustomAPI,
 }
@@ -64,6 +71,7 @@ LLM_FORMATS = (
     "qwen",
     "groq",
     "xai",
+    "bilibili",
     "litellm",
 )
 

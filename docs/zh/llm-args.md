@@ -17,7 +17,7 @@ bbook_maker --book_name my_book.epub --use_context session
 |---|---|
 | `--model`（`-m`） | 模型 ID，按端点自己的写法：`gpt-5-mini`、`claude-sonnet-4-6`、`openai/gpt-5-mini`。`openai` 格式下默认 `gpt-6-luna`。`anthropic` 格式必须写。 |
 | `--api_base` | 端点 URL。默认是该格式的官方地址。OpenAI 形式的端点以 `/v1` 结尾。粘贴进来的 `…/v1/chat/completions` 或末尾的斜杠会被去掉。 |
-| `--api_format` | 端点说的 API：`openai`、`anthropic`、`codex`、`gemini`、`qwen`、`groq`、`xai`、`litellm`，或某个[翻译服务](machine-args.md)引擎。不写时由 `--api_base` 推断：Anthropic 的地址是 `anthropic`，其余都是 `openai`。没写 `--api_base` 而模型 ID 是 `claude-*` 时，也会选 `anthropic`。 |
+| `--api_format` | 端点说的 API：`openai`、`anthropic`、`codex`、`gemini`、`qwen`、`groq`、`xai`、`bilibili`、`litellm`，或某个[翻译服务](machine-args.md)引擎。不写时由 `--api_base` 推断：Anthropic 的地址是 `anthropic`，其余都是 `openai`。没写 `--api_base` 而模型 ID 是 `claude-*` 时，也会选 `anthropic`。 |
 
 每种常见情况一个示例：
 
@@ -75,6 +75,8 @@ bbook_maker --book_name my_book.epub --use_context session
 
 `--api_format groq`、`xai` 和 `litellm` 分别是 Groq、xAI 和 LiteLLM 代理（`http://localhost:4000`）上的 OpenAI 形式。每个格式都知道自己的地址，所以格式、key 和 `--model` 就是完整的路线。这几个格式必须写 `--model`。
 
+`--api_format bilibili` 是哔哩哔哩公开的 Index-Translate 服务（`https://index-translate.bilibili.com/v1`）上的 OpenAI 形式。它不需要 key，也不必写 `--model`：默认模型是 `Index-Translate-35B-A3B`，更小的有 `Index-Translate-9B` 和 `Index-Translate-2B`。它不读 `BBM_API_KEY` 和 `OPENAI_API_KEY`，所以不会把别家的 key 发到那里；有 key 时 `--key` 仍然有效。该服务会封禁 Python HTTP 客户端的 User-Agent，所以这条路线发送 `User-Agent: bbook-maker`；`--extra_headers` 里的 `User-Agent` 会覆盖它。你的文本会发往 index-translate.bilibili.com；这是公开服务，可能限流或变更。
+
 `--model orcarouter` 把运行交给 OrcaRouter 网关及其 `orcarouter/auto` 模型。key 来自 `--key` 或 `BBM_ORCAROUTER_API_KEY`。
 
 ## 每家厂商一条命令
@@ -106,7 +108,7 @@ bbook_maker --book_name my_book.epub --api_base 'https://example-endpoint.openai
 bbook_maker --book_name my_book.epub --api_format codex --language zh-hans
 ```
 
-翻译服务（谷歌、DeepL、彩云、腾讯、自定义 API）见[翻译服务](machine-args.md)。常用的厂商最好写进[提供方文件](providers.md)。
+翻译服务（谷歌、DeepL、彩云、腾讯、豆包、自定义 API）见[翻译服务](machine-args.md)。常用的厂商最好写进[提供方文件](providers.md)。
 
 ## API key
 

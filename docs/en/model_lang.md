@@ -28,8 +28,8 @@ has the full table.
 commands used; name a model in one flag or the other, not both.
 
 `--api_format` is one of `openai` (default), `anthropic`, `gemini`, `qwen`,
-`groq`, `xai`, `litellm`, `codex`, or the fixed translation services
-`google`, `caiyun`, `deepl`, `deeplfree`, `tencent`, `customapi`.
+`groq`, `xai`, `bilibili`, `litellm`, `codex`, or the fixed translation services
+`google`, `caiyun`, `deepl`, `deeplfree`, `tencent`, `doubao`, `customapi`.
 
 The five vendor formats each carry their own endpoint, so the format and a
 key are a whole route with no `--api_base` to look up:
@@ -183,6 +183,7 @@ rather than a silent no-op.
 | `customapi` | none; the endpoint URL goes in `--api_base` |
 | `caiyun` | required |
 | `deepl` | required (RapidAPI DeepL Translator) |
+| `doubao` | required: the Cookie of a signed-in doubao.com session (`BBM_DOUBAO_COOKIE`) |
 
 They translate text and nothing else: no context window and no structured
 output. They cannot classify an EPUB for plan mode themselves; with

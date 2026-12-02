@@ -90,7 +90,7 @@
 | `--model MODEL` | 模型 id，按端点自己的写法（`gpt-5-mini`、`claude-sonnet-4-6`、`openai/gpt-5-mini`）。`openai` 格式下默认 `gpt-6-luna`；`anthropic` 格式必须指定。旧的别名值会被改写，并附一条说明。 |
 | `--api_base URL` | 端点地址。默认是该格式的官方地址。粘贴进来的 `…/v1/chat/completions` 或末尾的斜杠会被去掉。 |
 | `--key KEY` | API key；用逗号分隔多个 key 可以轮换使用。更推荐用 `BBM_API_KEY` 或该格式自己的变量。 |
-| `--api_format FORMAT` | 端点所用的 API：`openai`（默认）、`anthropic`、`gemini`、`qwen`、`groq`、`xai`、`litellm`、`codex`、`google`、`caiyun`、`deepl`、`deeplfree`、`tencent`、`customapi`。根据 `--api_base` 的主机推断，否则根据含 `claude`/`anthropic` 的模型 id 推断——各厂商格式从不推断，所以要写明。 |
+| `--api_format FORMAT` | 端点所用的 API：`openai`（默认）、`anthropic`、`gemini`、`qwen`、`groq`、`xai`、`bilibili`、`litellm`、`codex`、`google`、`caiyun`、`deepl`、`deeplfree`、`tencent`、`doubao`、`customapi`。根据 `--api_base` 的主机推断，否则根据含 `claude`/`anthropic` 的模型 id 推断——各厂商格式从不推断，所以要写明。 |
 | `--api_format gemini` \| `qwen` | Google 和阿里巴巴各自的协议，各有自己的翻译器：Gemini 原生的约束解码和对话历史，以及 Qwen-MT 的语言对请求。默认分别为 `gemini-flash-latest` 和 `qwen-mt-turbo`。 |
 | `--api_format groq` \| `xai` \| `litellm` | Groq、xAI 和 LiteLLM 代理（`http://localhost:4000`）上的 OpenAI 形态。每种都自带地址，所以格式加一个 key 就是完整的路线。必须写 `--model`：这些模型目录更新很快，所以不预设任何模型。 |
 | `--model codex` | 使用 ChatGPT 套餐的 Codex CLI 侧车，等同于 `--api_format codex`。它运行 `gpt-6-luna`；`--api_format codex --model <id>` 可以指定其他模型（侧车还提供 `gpt-5.6-luna`、`gpt-5.6-sol`、`gpt-5.6-terra`、`gpt-5.5`、`gpt-5.2`）。 |

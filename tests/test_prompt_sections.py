@@ -407,6 +407,7 @@ class TestEveryRouteDeclaresItsSlots:
             "deepl",
             "deeplfree",
             "tencent",
+            "doubao",
             "qwen",
             "customapi",
         ):
@@ -420,6 +421,7 @@ class TestEveryRouteDeclaresItsSlots:
             "codex",
             "groq",
             "xai",
+            "bilibili",
             "litellm",
         ):
             assert FORMAT_DICT[name].PROMPT_SECTION_SLOTS["user"] == "native", name

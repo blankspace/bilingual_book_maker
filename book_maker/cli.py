@@ -147,6 +147,13 @@ FORMAT_ENV_KEYS = {
     "litellm": ("BBM_API_KEY", "BBM_LITELLM_API_KEY", "LITELLM_MASTER_KEY"),
     "caiyun": ("BBM_API_KEY", "BBM_CAIYUN_API_KEY"),
     "deepl": ("BBM_API_KEY", "BBM_DEEPL_API_KEY"),
+    # No variable at all: bilibili takes no key, and an exported OpenAI one
+    # must not be sent to it. An empty entry (not a missing one, which falls
+    # back to $BBM_API_KEY) keeps the lookup to what --key says.
+    "bilibili": (),
+    # The signed-in session cookie, never $BBM_API_KEY: an API key sent to
+    # doubao.com as a cookie would hand it to another vendor.
+    "doubao": ("BBM_DOUBAO_COOKIE",),
 }
 
 # Formats that will not work at all without a credential. The others are
@@ -164,6 +171,7 @@ FORMATS_REQUIRING_KEY = (
     "litellm",
     "caiyun",
     "deepl",
+    "doubao",
 )
 
 LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1", "0.0.0.0", "host.docker.internal")
@@ -183,6 +191,7 @@ DEFAULT_MODELS = {
     "openai": "gpt-6-luna",
     "gemini": "gemini-flash-latest",
     "qwen": "qwen-mt-turbo",
+    "bilibili": "Index-Translate-35B-A3B",
 }
 
 # One id each endpoint actually serves, for the "--model is required"
@@ -1063,7 +1072,14 @@ PARALLEL_AWARE_BOOK_TYPES = ("epub", "md", "markdown")
 
 # Engines that detect the source language themselves, so `--source_lang`
 # reaches nothing they send.
-SOURCE_BLIND_FORMATS = ("google", "deepl", "deeplfree", "caiyun", "tencent")
+SOURCE_BLIND_FORMATS = (
+    "google",
+    "deepl",
+    "deeplfree",
+    "caiyun",
+    "tencent",
+    "doubao",
+)
 
 
 # Formats that read `--source_lang` off the options and put it in the request.

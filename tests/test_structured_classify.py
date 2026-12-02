@@ -751,6 +751,7 @@ class TestOpenAIShapedVendorFormats:
         [
             ("groq", "https://api.groq.com/openai/v1"),
             ("xai", "https://api.x.ai/v1"),
+            ("bilibili", "https://index-translate.bilibili.com/v1"),
             ("litellm", "http://localhost:4000"),
         ],
     )
@@ -760,7 +761,7 @@ class TestOpenAIShapedVendorFormats:
         assert FORMAT_DEFAULT_BASES[fmt] == base
         assert FORMAT_DICT[fmt].DEFAULT_API_BASE == base
 
-    @pytest.mark.parametrize("fmt", ["groq", "xai", "litellm"])
+    @pytest.mark.parametrize("fmt", ["groq", "xai", "bilibili", "litellm"])
     def test_the_route_keeps_what_the_openai_route_has(self, fmt):
         from book_maker.translator import FORMAT_DICT
         from book_maker.translator.chatgptapi_translator import ChatGPTAPI
